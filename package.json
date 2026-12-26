@@ -1,0 +1,39 @@
+{
+  "name": "@ruby-agent/connectome-ext-dreams",
+  "version": "0.1.0",
+  "description": "Opt-in connectome-host recipe extension: an agent's dreams, kept in a module log and shown as labelled history rows, with a Dreams main-area tab",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./recall": "./src/recall.ts"
+  },
+  "files": [
+    "src",
+    "recipe",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "test:unit": "bun test test/unit",
+    "test:integration": "bun test test/integration",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "recall-fragment": "bun scripts/recall-fragment.ts"
+  },
+  "peerDependencies": {
+    "@animalabs/agent-framework": ">=0.37.2",
+    "@animalabs/context-manager": ">=0.30.0",
+    "@animalabs/membrane": ">=0.10.4"
+  },
+  "engines": {
+    "bun": ">=1.4.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruby-agent/connectome-ext-dreams.git"
+  },
+  "homepage": "https://github.com/ruby-agent/connectome-ext-dreams#readme"
+}

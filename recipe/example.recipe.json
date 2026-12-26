@@ -1,0 +1,29 @@
+{
+  "name": "Dreams example",
+  "agent": {
+    "name": "agent",
+    "systemPrompt": "You are a long-lived assistant.",
+    "strategy": {
+      "type": "autobiographical",
+      "identityReminder": "REPLACE WITH THE TEXT OF recipe/recall-fragment.json (bun scripts/recall-fragment.ts)"
+    }
+  },
+  "extensions": {
+    "dreams": {
+      "kind": "module",
+      "path": "/ABSOLUTE/PATH/TO/connectome-ext-dreams/src/index.ts",
+      "config": {
+        "seedFile": "/ABSOLUTE/PATH/TO/seed.json",
+        "dreaming": {
+          "maxTokensPerDay": 30000,
+          "minIntervalMinutes": 120,
+          "channels": ["team-*"],
+          "unchanneled": true,
+          "sensitivity": "private",
+          "redact": ["\\binternal-[0-9]{4}\\b"],
+          "trigger": { "idleMinutes": 240 }
+        }
+      }
+    }
+  }
+}

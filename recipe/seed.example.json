@@ -1,0 +1,22 @@
+{
+  "set": "example",
+  "groups": [
+    {
+      "key": "deadlines",
+      "name": "Deadlines that move",
+      "patterns": ["deadlines"],
+      "description": "In these dreams the date is always closer than it looked.",
+      "dreams": [
+        { "id": "S1", "title": "The calendar", "text": "I dream that the calendar on the wall has one page left, and every time I turn it there is another release date written in my own hand." }
+      ]
+    },
+    {
+      "key": "handoffs",
+      "name": "Handoffs",
+      "patterns": ["handoffs"],
+      "dreams": [
+        { "id": "S2", "title": "The relay", "text": "I dream that I am handed a baton in a corridor, and the person who handed it to me is already gone before I can ask what it is for.", "sensitivity": "general" }
+      ]
+    }
+  ]
+}
