@@ -32,7 +32,7 @@ describe('R1-1: records live in the module log; only the placed copy enters hist
     expect(placedDreams(w)).toHaveLength(1);
   });
 
-  test('S2 when present: the placed row\'s mark names the record (source id + revision)', async () => {
+  test('Injection source marks, when present: the placed row\'s mark names the record (source id + revision)', async () => {
     const w = await world({ config: { dreaming: false }, script: [record('I dream of tides.'), 'Kept.', 'Hello.'] });
     await w.say('dream');
     await w.say('next');
@@ -197,7 +197,7 @@ describe('R1-15: panels are operator-only', () => {
     expect(JSON.parse(JSON.stringify(data))).toEqual(data);
   });
 
-  test('without registerPanel (a host before S3) nothing is registered, one line says so, and the module runs', async () => {
+  test('without registerPanel (a host without extension panels) nothing is registered, one line says so, and the module runs', async () => {
     const warned: string[] = [];
     const warn = console.warn;
     console.warn = (...a: unknown[]) => { warned.push(a.join(' ')); };

@@ -8,7 +8,7 @@
  *
  * `register` checks the config (a mistake refuses the host's start, named),
  * registers the dreams module, and, on a host that offers `registerPanel`
- * (S3), an operator-only "Dreams" main-area tab. On a host without it the
+ * (extension panels), an operator-only "Dreams" main-area tab. On a host without it the
  * package runs the same, with no tab, and says so in one log line.
  *
  * Everything `register` makes is local to the call: two loads (two hosts in
@@ -31,7 +31,7 @@ interface FactoryContext {
   model?: string;
 }
 
-/** The host's ExtensionApi, as far as this package uses it; registerPanel only on a host with S3. */
+/** The host's ExtensionApi, as far as this package uses it; registerPanel only on a host with extension panels. */
 export interface ExtensionApiLike {
   registerModule(factory: (ctx: FactoryContext) => unknown): void;
   registerPanel?(panel: { id: string; label: string; snapshot(ctx: { agentName: string }): PanelData | Promise<PanelData> }): void;
@@ -55,7 +55,7 @@ export function register(api: ExtensionApiLike, rawConfig: Record<string, unknow
     ...(ctx.storePath ? { storePath: ctx.storePath } : {}),
     ...(ctx.model ? { model: ctx.model } : {}),
   })));
-  // S3, feature-detected: no registerPanel, no tab, nothing else changes.
+  // Extension panels, feature-detected: no registerPanel, no tab, nothing else changes.
   if (config.panel && typeof api.registerPanel === 'function') {
     api.registerPanel({ id: DREAMS_PANEL, label: DREAMS_PANEL_LABEL, snapshot: () => dreamsPanel(live.dreams) });
     live.panels.push(DREAMS_PANEL);

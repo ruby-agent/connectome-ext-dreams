@@ -108,17 +108,19 @@ A flat list (`[{ "id", "text", … }]`, or `{ "dreams": [...] }`) works too, wit
 - **Spending** is kept in a small JSON file beside the session store (`<store>.connectome-ext-dreams-spend.json`). It doesn't rewind with a branch: tokens paid for stay paid for. Each session store has its own file.
 - **Cache.** Placed rows are stored history rows after the last user message. The system prompt and the history before them don't change, so the prompt cache holds.
 
-## Seams
+## Optional host features
+
+The package runs on released connectome-host and agent-framework. Two small additions, proposed upstream in [agent-framework#1143](https://github.com/anima-research/agent-framework/pull/1143) (agent-framework keeps an injection's source) and [connectome-host#862](https://github.com/anima-research/connectome-host/pull/862) (connectome-host lets an extension add a read-only tab), improve parts of it. Without them it falls back as the table says.
 
 | | needed for | without it |
 |---|---|---|
-| agent-framework, a stored injection keeps `metadata.source` (S2) | finding a placed copy by dream id | Found by its exact text, which is fixed when the dream is written. |
-| connectome-host, `ExtensionApi.registerPanel` (S3) | the Dreams tab | No tab. One line in the log says so: `[connectome-ext-dreams] this host has no extension panels (registerPanel); the Dreams tab is not shown`. |
-| agent-framework, history tools return `rowKind` (S1) | not needed | |
+| agent-framework, a stored injection keeps `metadata.source` | finding a placed copy by dream id | Found by its exact text, which is fixed when the dream is written. |
+| connectome-host, `ExtensionApi.registerPanel` | the Dreams tab | No tab. One line in the log says so: `[connectome-ext-dreams] this host has no extension panels (registerPanel); the Dreams tab is not shown`. |
+| agent-framework, history tools return `rowKind` | not needed | |
 
 ## Panel
 
-With S3 the package registers one read-only, data-only panel, shown as a main-area tab, **Dreams**, next to Chat and Context. It sets no `observerScope`, so only the operator can read it. It shows counts, budget used today and per day, the last dream and the last attempt, where spending is kept, whether S2 is present, a table of recent dreams, and the five newest in full.
+Where the host has `registerPanel`, the package registers one read-only, data-only panel, shown as a main-area tab, **Dreams**, next to Chat and Context. It sets no `observerScope`, so only the operator can read it. It shows counts, budget used today and per day, the last dream and the last attempt, where spending is kept, whether the framework keeps injection sources, a table of recent dreams, and the five newest in full.
 
 ## Privacy: what is sent where
 
@@ -137,7 +139,7 @@ With S3 the package registers one read-only, data-only panel, shown as a main-ar
 
 - One owner per extension instance. Dreams are not shared between residents.
 - Undo is followed through `windowStatusOf`. On a framework without it, or for a call older than the last 400 rows, records are durable.
-- On a framework without S2, a placed dream is recognised by its exact text. A row edited by hand reads as unplaced and is placed again.
+- On an agent-framework that doesn't keep injection sources, a placed dream is recognised by its exact text. A row edited by hand reads as unplaced and is placed again.
 - Removing the extension stops new placements. Rows already placed, and the summaries made from them, stay in the history. The log stays in the store, unused.
 - Relative `seedFile` and `spendFile` paths are read from the host's working directory, since the host resolves only the extension's own `path`.
 - The budget is per UTC day and per session store.
@@ -172,7 +174,7 @@ With S3 the package registers one read-only, data-only panel, shown as a main-ar
 }
 ```
 
-With S3 the main tab row then reads `Chat | Context | Dreams | Future`. Options such as `primaryAgent`, `agents` and `timeZone` are set per extension; give both the same values if you set them.
+On a host with `registerPanel` the main tab row then reads `Chat | Context | Dreams | Future`. Options such as `primaryAgent`, `agents` and `timeZone` are set per extension; give both the same values if you set them.
 
 ## Development
 
@@ -180,7 +182,7 @@ With S3 the main tab row then reads `Chat | Context | Dreams | Future`. Options 
 scripts/link-host.sh /path/to/connectome-host   # node_modules -> the host's; records it in .host
 bun test                                        # unit + integration, on that host (HOST_DIR overrides)
 scripts/released-host.sh /tmp/released 0.33.0   # or: a released connectome-host from npm, linked
-scripts/overlay-af.sh <host> <agent-framework checkout> .hosts/nm-x   # try another agent-framework (e.g. with S2)
+scripts/overlay-af.sh <host> <agent-framework checkout> .hosts/nm-x   # try another agent-framework (e.g. one that keeps injection sources)
 bun run typecheck
 ```
 

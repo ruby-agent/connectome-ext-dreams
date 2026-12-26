@@ -20,6 +20,6 @@ export const DREAMS_NAMESPACE = 'dreams';
 /** Module log state (`modules/dreams/records` in the session store). */
 export const DREAMS_LOG = 'records';
 
-/** Panel id (S3, when the host offers registerPanel): a main-area tab. */
+/** Panel id (when the host offers registerPanel): a main-area tab. */
 export const DREAMS_PANEL = 'dreams';
 export const DREAMS_PANEL_LABEL = 'Dreams';

@@ -9,7 +9,7 @@
  * registry, buildFrameworkStrategy (with the recall rule as
  * `identityReminder`), buildFrameworkAgentConfig and the recipe's formatter
  * (anthropic-xml, so the scripted model can call tools). Run it against a
- * host with S3 and against one without to see the panel degrade.
+ * host with extension panels and against one without to see the panel degrade.
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -79,7 +79,7 @@ beforeAll(async () => {
   try {
     host.readPanelSnapshot = (await import(join(HOST, 'src', 'extension-panels.ts'))).readPanelSnapshot;
   } catch {
-    // a host without S3
+    // a host without extension panels
   }
   dir = mkdtempSync(join(tmpdir(), 'cxdreams-host-'));
   const recipePath = join(dir, 'recipe.json');
@@ -131,7 +131,7 @@ describe(`connectome-host at ${HOST}`, () => {
     const hasS3 = registry.panels instanceof Map;
     if (hasS3) expect([...registry.panels!.keys()]).toEqual(['dreams']);
     else expect(registry.panels).toBeUndefined();
-    console.log(`[integration] host=${HOST} S3(registerPanel)=${hasS3} S2(source marks)=${storedSourceSupported}`);
+    console.log(`[integration] host=${HOST} registerPanel=${hasS3} sourceMarks=${storedSourceSupported}`);
   });
 
   test('dream: events → dreams--dream → placed in history with its source → recalled in a later turn', async () => {
@@ -192,7 +192,7 @@ describe(`connectome-host at ${HOST}`, () => {
     for (const r of compressionRequests) expect(requestText(r)).toContain(RULE);
   }, 60_000);
 
-  test('panel: a data-only snapshot where the host has S3', async () => {
+  test('panel: a data-only snapshot where the host has extension panels', async () => {
     if (!(registry.panels instanceof Map) || !host.readPanelSnapshot) {
       expect(registry.panels).toBeUndefined();
       return;

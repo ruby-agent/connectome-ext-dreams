@@ -2,8 +2,8 @@
  * A dream as this package keeps it: one record in the dreams module's log
  * (`ctx.appendToLog`), never a row of the conversation (R1-1). The record
  * carries the text it is placed with (`placedText`), fixed when it is
- * written, so the placed row is recognisable by its source reference (S2)
- * or, on a framework without S2, by that exact text.
+ * written, so the placed row is recognisable by its source reference (injection source marks)
+ * or, on a framework without injection source marks, by that exact text.
  *
  * Seeds (the dreams an agent starts with) are records of the same shape,
  * read from the seed file at start() and held in memory: they are the
@@ -88,7 +88,7 @@ export function placedTextOf(text: string, fields: Pick<DreamFields, 'cut' | 're
   return `${label} ${text.trim()}${fields.cut ? ` ${labels.cut}` : ''}`;
 }
 
-/** The source reference a placed row carries (S2): the record's id and a revision of its placed text. */
+/** The source reference a placed row carries (injection source marks): the record's id and a revision of its placed text. */
 export function sourceOf(id: string, placedText: string): { id: string; revision: string } {
   return { id, revision: shortHash(placedText) };
 }

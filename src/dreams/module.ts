@@ -6,9 +6,9 @@
  * dreaming.ts) append one each. Nothing is written to the conversation but
  * the placed copy: each dream once, as a stored `afterUser` injection in the
  * owner's history, labelled ("[dream · DD.MM] …"), carrying
- * `metadata.source = { id, revision }` so agent-framework with S2 keeps the
+ * `metadata.source = { id, revision }` so agent-framework with injection source marks keeps the
  * reference in the row's mark. A placed copy is found by that id, or on a
- * framework without S2 by its exact text.
+ * framework without injection source marks by its exact text.
  *
  * Owner only (R1-4): placed rows go to the primary (and the config's
  * `agents`), and only they may call the tools. A record follows its turn's
@@ -706,7 +706,7 @@ export class DreamsModule implements Module {
       'last dream': s.lastDreamAt ?? null,
       'last attempt': s.lastAttemptAt ?? null,
       'spend ledger': this.ledger.path ?? '(memory)',
-      'source marks (S2)': storedSourceSupported,
+      'source marks': storedSourceSupported,
       'seed groups': this.cfg.seed?.groups.length ?? 0,
     };
   }
